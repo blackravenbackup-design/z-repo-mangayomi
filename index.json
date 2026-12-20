@@ -1,0 +1,16 @@
+[
+  {
+    "name": "ReAnime",
+    "id": 910001,
+    "lang": "en",
+    "baseUrl": "https://reanime.cz",
+    "apiUrl": "",
+    "iconUrl": "https://raw.githubusercontent.com/blackravenbackup-design/z-repo-mangayomi/main/icons/reanime.png",
+    "typeSource": "single",
+    "itemType": 1,
+    "isNsfw": false,
+    "version": "1.0.0",
+    "pkgPath": "anime/src/en/reanime.js",
+    "sourceCodeUrl": "https://raw.githubusercontent.com/blackravenbackup-design/z-repo-mangayomi/main/anime/src/en/reanime.js"
+  }
+]
