@@ -9,7 +9,8 @@ const mangayomiSources = [
     typeSource: "single",
     itemType: 1,
     isNsfw: false,
-    version: "1.0.0",
+    version: "1.0.1",
+    sourceCodeLanguage: 1,
     pkgPath: "anime/src/en/reanime.js",
   },
 ];

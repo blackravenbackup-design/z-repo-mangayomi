@@ -9,7 +9,8 @@
     "typeSource": "single",
     "itemType": 1,
     "isNsfw": false,
-    "version": "1.0.0",
+    "version": "1.0.1",
+    "sourceCodeLanguage": 1,
     "pkgPath": "anime/src/en/reanime.js",
     "sourceCodeUrl": "https://raw.githubusercontent.com/blackravenbackup-design/z-repo-mangayomi/main/anime/src/en/reanime.js"
   }
