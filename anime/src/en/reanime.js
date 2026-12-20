@@ -9,7 +9,7 @@ const mangayomiSources = [
     typeSource: "single",
     itemType: 1,
     isNsfw: false,
-    version: "1.0.1",
+    version: "1.0.2",
     sourceCodeLanguage: 1,
     pkgPath: "anime/src/en/reanime.js",
   },
@@ -142,10 +142,15 @@ class DefaultExtension extends MProvider {
       params.push(`q=${encodeURIComponent(trimmed)}`);
     } else {
       let sortVal = "popularity_desc";
-      if (Array.isArray(filters)) {
-        const sortFilter = filters.find((f) => f && f.name === "Sort");
+      let parsedFilters = filters;
+      if (typeof parsedFilters === "string") {
+        try { parsedFilters = JSON.parse(parsedFilters); } catch (_) { parsedFilters = []; }
+      }
+      if (Array.isArray(parsedFilters)) {
+        const sortFilter = parsedFilters.find((f) => f && f.name === "Sort");
         if (sortFilter && Array.isArray(sortFilter.values)) {
-          const selected = sortFilter.values[sortFilter.state || 0];
+          const idx = Number(sortFilter.state) || 0;
+          const selected = sortFilter.values[idx] || sortFilter.values[0];
           if (selected && selected.value) {
             sortVal = selected.value;
           }
@@ -334,10 +339,10 @@ class DefaultExtension extends MProvider {
         name: "Sort",
         state: 0,
         values: [
-          { type_name: "SelectOption", name: "Popular", value: "popularity_desc" },
-          { type_name: "SelectOption", name: "Trending", value: "trending_desc" },
-          { type_name: "SelectOption", name: "Top Rated", value: "score_desc" },
-          { type_name: "SelectOption", name: "Newest", value: "newest" },
+          { type_name: "SelectFilterOption", name: "Popular", value: "popularity_desc" },
+          { type_name: "SelectFilterOption", name: "Trending", value: "trending_desc" },
+          { type_name: "SelectFilterOption", name: "Top Rated", value: "score_desc" },
+          { type_name: "SelectFilterOption", name: "Newest", value: "newest" },
         ],
       },
     ];
